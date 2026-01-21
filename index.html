@@ -1,17 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Stundent Details</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student Details</title>
 </head>
 <body>
- <form action="/submit" method="post">
-  <label for="name">Name:</label><br>
-  <input type="text" id="name" name="name" required ><br><br>
-  <label for="regno">Registration Number:</lable><br>
-  <input type="text" id="regno" name="regno" required><br><br>
-  <label for="date">Date:</label><br>
-  <input type="date" id="date" name="date" required><br><br>
-  <input type= "submit" value="Submit">
+  <form id="studentForm">
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label for="regno">Registration Number:</label><br>
+    <input type="text" id="regno" name="regno" required><br><br>
+
+    <label for="date">Date:</label><br>
+    <input type="date" id="date" name="date" required><br><br>
+
+    <input type="submit" value="Submit">
   </form>
+
+  <script>
+    // Prevent default (no backend) and display submitted data
+    document.getElementById('studentForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = {
+        name: this.name.value,
+        regno: this.regno.value,
+        date: this.date.value
+      };
+      console.log('Form submitted:', data);
+      alert('Form submitted:\\n' + JSON.stringify(data, null, 2));
+      // If you have a backend, uncomment and edit the fetch below:
+      // fetch('/submit', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) })
+      //   .then(r => r.text()).then(t => console.log(t));
+    });
+  </script>
 </body>
-</html>html>
+</html>
